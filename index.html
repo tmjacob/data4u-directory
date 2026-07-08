@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data4U — Directory of Data Repositories</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'DM Sans', Arial, sans-serif; color: #1e293b; background: #f8fafc; line-height: 1.5; }
+  .hero { background: linear-gradient(135deg, #0f2447 0%, #1f4e79 60%, #2b6cb0 100%); color: #fff; padding: 44px 24px 36px; text-align: center; }
+  .hero h1 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.7rem, 4vw, 2.6rem); margin-bottom: 10px; }
+  .hero p.sub { font-size: clamp(.95rem, 2vw, 1.1rem); opacity: .92; max-width: 760px; margin: 0 auto 6px; }
+  .hero p.inst { font-size: .85rem; opacity: .75; }
+  .stats { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 22px; }
+  .stat { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); border-radius: 10px; padding: 10px 22px; }
+  .stat b { display: block; font-size: 1.5rem; }
+  .stat span { font-size: .78rem; letter-spacing: .5px; text-transform: uppercase; opacity: .85; }
+  nav.cats { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding: 18px 16px; background: #fff; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 5; }
+  nav.cats a { text-decoration: none; font-size: .78rem; font-weight: 500; color: var(--c); border: 1.5px solid var(--c); border-radius: 999px; padding: 4px 12px; transition: all .15s; background: #fff; }
+  nav.cats a:hover { background: var(--c); color: #fff; }
+  main { max-width: 1200px; margin: 0 auto; padding: 26px 16px 50px; }
+  .cat { margin-bottom: 34px; background: #fff; border-radius: 12px; box-shadow: 0 1px 4px rgba(15,36,71,.08); overflow: hidden; }
+  .cat h2 { color: #fff; font-size: 1.05rem; padding: 12px 18px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+  .cat h2 .count { font-size: .72rem; font-weight: 500; background: rgba(255,255,255,.2); padding: 3px 10px; border-radius: 999px; }
+  .tablewrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: .85rem; min-width: 640px; }
+  th { color: #fff; text-align: left; padding: 8px 12px; font-size: .74rem; text-transform: uppercase; letter-spacing: .5px; }
+  td { padding: 9px 12px; border-bottom: 1px solid #eef2f7; vertical-align: top; }
+  tbody tr:nth-child(even) { background: #f5f7fa; }
+  tbody tr:hover { background: #eef4fb; }
+  td.num, th.num { width: 44px; text-align: center; color: #64748b; }
+  td.src { font-weight: 700; width: 220px; }
+  td.url, th.url { width: 260px; word-break: break-all; }
+  td.url a { color: #1d4ed8; text-decoration: none; }
+  td.url a:hover { text-decoration: underline; }
+  footer { text-align: center; font-size: .78rem; color: #64748b; padding: 24px 16px 40px; border-top: 1px solid #e2e8f0; background: #fff; }
+  footer a { color: #1d4ed8; text-decoration: none; }
+  @media (max-width: 640px) {
+    td.src { width: auto; }
+    .stat { padding: 8px 16px; }
+  }
+</style>
+</head>
+<body>
+  <header class="hero">
+    <h1>Data4U — Directory of Data Repositories</h1>
+    <p class="sub">A curated guide to free and open data sources for student projects, dissertations and research</p>
+    <p class="inst">Centre for Statistical Analysis (CSA), Rajagiri College of Social Sciences (Autonomous), Kalamassery, Kochi, Kerala</p>
+    <div class="stats">
+      <div class="stat"><b>170</b><span>Data Sources</span></div>
+      <div class="stat"><b>16</b><span>Categories</span></div>
+      <div class="stat"><b>2026</b><span>Updated July</span></div>
+    </div>
+  </header>
+  <nav class="cats">
+      <a href="#general-multi-domain-repositories" style="--c:#1F4E79">General / Multi-Domain Repositories</a>
+      <a href="#india-specific-sources" style="--c:#B45309">India-Specific Sources</a>
+      <a href="#crime-criminal-justice" style="--c:#7F1D1D">Crime &amp; Criminal Justice</a>
+      <a href="#health-biostatistics" style="--c:#166534">Health &amp; Biostatistics</a>
+      <a href="#economics-finance" style="--c:#1E3A8A">Economics &amp; Finance</a>
+      <a href="#social-sciences-demographics" style="--c:#6B21A8">Social Sciences &amp; Demographics</a>
+      <a href="#education" style="--c:#0E7490">Education</a>
+      <a href="#environment-climate" style="--c:#15803D">Environment &amp; Climate</a>
+      <a href="#agriculture-food" style="--c:#854D0E">Agriculture &amp; Food</a>
+      <a href="#geography-gis" style="--c:#3F6212">Geography &amp; GIS</a>
+      <a href="#sports" style="--c:#9A3412">Sports</a>
+      <a href="#nlp-text-literary-corpora" style="--c:#5B21B6">NLP, Text &amp; Literary Corpora</a>
+      <a href="#machine-learning-ai-benchmarks" style="--c:#0F766E">Machine Learning &amp; AI Benchmarks</a>
+      <a href="#government-politics" style="--c:#991B1B">Government &amp; Politics</a>
+      <a href="#teaching-focused-resources" style="--c:#A16207">Teaching-Focused Resources</a>
+      <a href="#specialised-niche-domains" style="--c:#334155">Specialised / Niche Domains</a>
+  </nav>
+  <main>
+
+    <section id="general-multi-domain-repositories" class="cat">
+      <h2 style="background:#1F4E79">General / Multi-Domain Repositories <span class="count">14 sources</span></h2>
+      <div class="tablewrap">
+      <table>
+        <thead><tr style="background:#1F4E79"><th class="num">No.</th><th class="src">Source</th><th class="url">URL</th><th class="hl">Highlights</th></tr></thead>
+        <tbody>
+        <tr>
+          <td class="num">1</td>
+          <td class="src">Kaggle Datasets</td>
+          <td class="url"><a href="https://www.kaggle.com/datasets" target="_blank" rel="noopener">www.kaggle.com/datasets</a></td>
+          <td class="hl">World's largest data science community; thousands of datasets with notebooks, competitions and discussion</td>
+        </tr>
+        <tr>
+          <td class="num">2</td>
+          <td class="src">UCI Machine Learning Repository</td>
+          <td class="url"><a href="https://archive.ics.uci.edu" target="_blank" rel="noopener">archive.ics.uci.edu</a></td>
+          <td class="hl">Classic benchmark datasets for ML and statistics teaching (Iris, Wine, Adult, etc.)</td>
+        </tr>
+        <tr>
+          <td class="num">3</td>
+          <td class="src">Google Dataset Search</td>
+          <td class="url"><a href="https://datasetsearch.research.google.com" target="_blank" rel="noopener">datasetsearch.research.google.com</a></td>
+          <td class="hl">Meta-search engine indexing millions of datasets across the web</td>
+        </tr>
+        <tr>
+          <td class="num">4</td>
+          <td class="src">Harvard Dataverse</td>
+          <td class="url"><a href="https://dataverse.harvard.edu" target="_blank" rel="noopener">dataverse.harvard.edu</a></td>
+          <td class="hl">Scholarly datasets with DOIs; replication data for published research</td>
+        </tr>
+        <tr>
+          <td class="num">5</td>
+          <td class="src">Zenodo</td>
+          <td class="url"><a href="https://zenodo.org" target="_blank" rel="noopener">zenodo.org</a></td>
+          <td class="hl">CERN-hosted open repository; multidisciplinary research data with DOIs</td>
+        </tr>
+        <tr>
+          <td class="num">6</td>
+          <td class="src">Figshare</td>
+          <td class="url"><a href="https://figshare.com" target="_blank" rel="noopener">figshare.com</a></td>
+          <td class="hl">Research outputs of all types — datasets, figures, media, posters</td>
+        </tr>
+        <tr>
+          <td class="num">7</td>
+          <td class="src">Mendeley Data</td>
+          <td class="url"><a href="https://data.mendeley.com" target="_blank" rel="noopener">data.mendeley.com</a></td>
+          <td class="hl">Elsevier's open research data platform linked to journal articles</td>
+        </tr>
+        <tr>
+          <td class="num">8</td>
+          <td class="src">Open Science Framework (OSF)</td>
+          <td class="url"><a href="https://osf.io" target="_blank" rel="noopener">osf.io</a></td>
+          <td class="hl">Full research project data, preregistrations and materials</td>
+        </tr>
+        <tr>
+          <td class="num">9</td>
+          <td class="src">Data.world</td>
+          <td class="url"><a href="https://data.world" target="_blank" rel="noopener">data.world</a></td>
+          <td class="hl">Collaborative data community with SQL querying in the browser</td>
+        </tr>
+        <tr>
+          <td class="num">10</td>
+          <td class="src">AWS Registry of Open Data</td>
+          <td class="url"><a href="https://registry.opendata.aws" target="_blank" rel="noopener">registry.opendata.aws</a></td>
+          <td class="hl">Large-scale cloud-hosted datasets (satellite imagery, genomics, transport)</td>
+        </tr>
+        <tr>
+          <td class="num">11</td>
+          <td class="src">Awesome Public Datasets (GitHub)</td>
+          <td class="url"><a href="https://github.com/awesomedata/awesome-public-datasets" target="_blank" rel="noopener">github.com/awesomedata/awesome-public-datasets</a></td>
+          <td class="hl">Curated GitHub list of high-quality public datasets by topic</td>
+        </tr>
+        <tr>
+          <td class="num">12</td>
+          <td class="src">DataHub</td>
+          <td class="url"><a href="https://datahub.io" target="_blank" rel="noopener">datahub.io</a></td>
+          <td class="hl">Open datasets in clean CSV/JSON with APIs and version control</td>
+        </tr>
+        <tr>
+          <td class="num">13</td>
+          <td class="src">Dryad</td>
+          <td class="url"><a href="https://datadryad.org" target="_blank" rel="noopener">datadryad.org</a></td>
+          <td class="hl">Curated open data underlying scientific publications</td>
+        </tr>
+        <tr>
+          <td class="num">14</td>
+          <td class="src">Academic Torrents</td>
+          <td class="url"><a href="https://academictorrents.com" target="_blank" rel="noopener">academictorrents.com</a></td>
+          <td class="hl">Very large research datasets distributed via BitTorrent</td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section id="india-specific-sources" class="cat">
+      <h2 style="background:#B45309">India-Specific Sources <span class="count">16 sources</span></h2>
+      <div class="tablewrap">
+      <table>
+        <thead><tr style="background:#B45309"><th class="num">No.</th><th class="src">Source</th><th class="url">URL</th><th class="hl">Highlights</th></tr></thead>
+        <tbody>
+        <tr>
+          <td class="num">1</td>
+          <td class="src">Open Government Data Platform India</td>
+          <td class="url"><a href="https://data.gov.in" target="_blank" rel="noopener">data.gov.in</a></td>
+          <td class="hl">Official OGD portal; lakhs of datasets from central and state ministries</td>
+        </tr>
+        <tr>
+          <td class="num">2</td>
+          <td class="src">MoSPI</td>
+          <td class="url"><a href="https://www.mospi.gov.in" target="_blank" rel="noopener">www.mospi.gov.in</a></td>
+          <td class="hl">NSS, PLFS, ASI, CPI, IIP, National Accounts; microdata downloads</td>
+        </tr>
+        <tr>
+          <td class="num">3</td>
+          <td class="src">Census of India</td>
+          <td class="url"><a href="https://censusindia.gov.in" target="_blank" rel="noopener">censusindia.gov.in</a></td>
+          <td class="hl">Population, housing, migration, language and SRS data</td>
+        </tr>
+        <tr>
+          <td class="num">4</td>
+          <td class="src">RBI Database on Indian Economy (DBIE)</td>
+          <td class="url"><a href="https://data.rbi.org.in" target="_blank" rel="noopener">data.rbi.org.in</a></td>
+          <td class="hl">Banking, monetary, external sector and state finance statistics</td>
+        </tr>
+        <tr>
+          <td class="num">5</td>
+          <td class="src">NDAP (NITI Aayog)</td>
+          <td class="url"><a href="https://ndap.niti.gov.in" target="_blank" rel="noopener">ndap.niti.gov.in</a></td>
+          <td class="hl">National Data &amp; Analytics Platform; standardised, merge-ready government datasets</td>
+        </tr>
+        <tr>
+          <td class="num">6</td>
+          <td class="src">NFHS (National Family Health Survey)</td>
+          <td class="url"><a href="https://rchiips.org/nfhs/" target="_blank" rel="noopener">rchiips.org/nfhs</a></td>
+          <td class="hl">Health, nutrition, fertility and women's empowerment indicators</td>
+        </tr>
+        <tr>
+          <td class="num">7</td>
+          <td class="src">India Data Portal (ISB)</td>
+          <td class="url"><a href="https://indiadataportal.com" target="_blank" rel="noopener">indiadataportal.com</a></td>
+          <td class="hl">Curated, visualisation-ready Indian socio-economic datasets</td>
+        </tr>
+        <tr>
+          <td class="num">8</td>
+          <td class="src">Election Commission of India</td>
+          <td class="url"><a href="https://www.eci.gov.in" target="_blank" rel="noopener">www.eci.gov.in</a></td>
+          <td class="hl">Election results, electoral rolls statistics, turnout data</td>
+        </tr>
+        <tr>
+          <td class="num">9</td>
+          <td class="src">NCRB</td>
+          <td class="url"><a href="https://www.ncrb.gov.in" target="_blank" rel="noopener">www.ncrb.gov.in</a></td>
+          <td class="hl">Crime in India, Accidental Deaths &amp; Suicides, Prison Statistics</td>
+        </tr>
+        <tr>
+          <td class="num">10</td>
+          <td class="src">AISHE</td>
+          <td class="url"><a href="https://aishe.gov.in" target="_blank" rel="noopener">aishe.gov.in</a></td>
+          <td class="hl">All India Survey on Higher Education — enrolment, institutions, faculty</td>
+        </tr>
+        <tr>
+          <td class="num">11</td>
+          <td class="src">Reserve Bank KLEMS / EPWRF</td>
+          <td class="url"><a href="https://epwrfits.in" target="_blank" rel="noopener">epwrfits.in</a></td>
+          <td class="hl">Long time series on Indian economy (subscription; many college libraries hold access)</td>
+        </tr>
+        <tr>
+          <td class="num">12</td>
+          <td class="src">Agmarknet</td>
+          <td class="url"><a href="https://agmarknet.gov.in" target="_blank" rel="noopener">agmarknet.gov.in</a></td>
+          <td class="hl">Daily agricultural commodity prices and arrivals across Indian mandis</td>
+        </tr>
+        <tr>
+          <td class="num">13</td>
+          <td class="src">IMD (India Meteorological Department)</td>
+          <td class="url"><a href="https://mausam.imd.gov.in" target="_blank" rel="noopener">mausam.imd.gov.in</a></td>
+          <td class="hl">Rainfall, temperature and cyclone data for India</td>
+        </tr>
+        <tr>
+          <td class="num">14</td>
+          <td class="src">Bhuvan (ISRO)</td>
+          <td class="url"><a href="https://bhuvan.nrsc.gov.in" target="_blank" rel="noopener">bhuvan.nrsc.gov.in</a></td>
+          <td class="hl">Indian geo-platform: satellite imagery, thematic maps, land use</td>
+        </tr>
+        <tr>
+          <td class="num">15</td>
+          <td class="src">myneta.info (ADR)</td>
+          <td class="url"><a href="https://www.myneta.info" target="_blank" rel="noopener">www.myneta.info</a></td>
+          <td class="hl">Candidate affidavits — assets, criminal cases, education of Indian politicians</td>
+        </tr>
+        <tr>
+          <td class="num">16</td>
+          <td class="src">Kerala Government Open Data</td>
+          <td class="url"><a href="https://kerala.data.gov.in" target="_blank" rel="noopener">kerala.data.gov.in</a></td>
+          <td class="hl">State-level datasets for Kerala across departments</td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section id="crime-criminal-justice" class="cat">
+      <h2 style="background:#7F1D1D">Crime &amp; Criminal Justice <span class="count">10 sources</span></h2>
+      <div class="tablewrap">
+      <table>
+        <thead><tr style="background:#7F1D1D"><th class="num">No.</th><th class="src">Source</th><th class="url">URL</th><th class="hl">Highlights</th></tr></thead>
+        <tbody>
+        <tr>
+          <td class="num">1</td>
+          <td class="src">UNODC dataUNODC</td>
+          <td class="url"><a href="https://dataunodc.un.org" target="_blank" rel="noopener">dataunodc.un.org</a></td>
+          <td class="hl">Global homicide, drug, trafficking and criminal justice statistics</td>
+        </tr>
+        <tr>
+          <td class="num">2</td>
+          <td class="src">Numbeo Crime Index</td>
+          <td class="url"><a href="https://www.numbeo.com/crime/" target="_blank" rel="noopener">www.numbeo.com/crime</a></td>
+          <td class="hl">Crowd-sourced city-level crime perception indices worldwide</td>
+        </tr>
+        <tr>
+          <td class="num">3</td>
+          <td class="src">FBI Crime Data Explorer</td>
+          <td class="url"><a href="https://cde.ucr.cjis.gov" target="_blank" rel="noopener">cde.ucr.cjis.gov</a></td>
+          <td class="hl">US Uniform Crime Reporting and NIBRS incident data</td>
+        </tr>
+        <tr>
+          <td class="num">4</td>
+          <td class="src">Bureau of Justice Statistics (US)</td>
+          <td class="url"><a href="https://bjs.ojp.gov" target="_blank" rel="noopener">bjs.ojp.gov</a></td>
+          <td class="hl">Victimisation, corrections, courts and law-enforcement data</td>
+        </tr>
+        <tr>
+          <td class="num">5</td>
+          <td class="src">Eurostat Crime Statistics</td>
+          <td class="url"><a href="https://ec.europa.eu/eurostat" target="_blank" rel="noopener">ec.europa.eu/eurostat</a></td>
+          <td class="hl">Recorded offences and criminal justice indicators for EU states</td>
+        </tr>
+        <tr>
+          <td class="num">6</td>
+          <td class="src">Global Terrorism Database</td>
+          <td class="url"><a href="https://www.start.umd.edu/gtd/" target="_blank" rel="noopener">www.start.umd.edu/gtd</a></td>
+          <td class="hl">200,000+ terrorist events worldwide since 1970</td>
+        </tr>
+        <tr>
+          <td class="num">7</td>
+          <td class="src">ACLED</td>
+          <td class="url"><a href="https://acleddata.com" target="_blank" rel="noopener">acleddata.com</a></td>
+          <td class="hl">Armed conflict location and event data, updated weekly</td>
+        </tr>
+        <tr>
+          <td class="num">8</td>
+          <td class="src">UK Police Data</td>
+          <td class="url"><a href="https://data.police.uk" target="_blank" rel="noopener">data.police.uk</a></td>
+          <td class="hl">Street-level crime and policing data for England and Wales</td>
+        </tr>
+        <tr>
+          <td class="num">9</td>
+          <td class="src">Chicago Data Portal (Crimes)</td>
+          <td class="url"><a href="https://data.cityofchicago.org" target="_blank" rel="noopener">data.cityofchicago.org</a></td>
+          <td class="hl">Incident-level crime records since 2001 — excellent for teaching</td>
+        </tr>
+        <tr>
+          <td class="num">10</td>
+          <td class="src">World Prison Brief</td>
+          <td class="url"><a href="https://www.prisonstudies.org" target="_blank" rel="noopener">www.prisonstudies.org</a></td>
+          <td class="hl">Prison population statistics for over 200 jurisdictions</td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section id="health-biostatistics" class="cat">
+      <h2 style="background:#166534">Health &amp; Biostatistics <span class="count">12 sources</span></h2>
+      <div class="tablewrap">
+      <table>
+        <thead><tr style="background:#166534"><th class="num">No.</th><th class="src">Source</th><th class="url">URL</th><th class="hl">Highlights</th></tr></thead>
+        <tbody>
+        <tr>
+          <td class="num">1</td>
+          <td class="src">WHO Global Health Observatory</td>
+          <td class="url"><a href="https://www.who.int/data/gho" target="_blank" rel="noopener">www.who.int/data/gho</a></td>
+          <td class="hl">Mortality, morbidity, health systems indicators for all countries</td>
+        </tr>
+        <tr>
+          <td class="num">2</td>
+          <td class="src">IHME / Global Burden of Disease</td>
+          <td class="url"><a href="https://ghdx.healthdata.org" target="_blank" rel="noopener">ghdx.healthdata.org</a></td>
+          <td class="hl">GBD estimates: DALYs, risk factors, causes of death</td>
+        </tr>
+        <tr>
+          <td class="num">3</td>
+          <td class="src">CDC WONDER</td>
+          <td class="url"><a href="https://wonder.cdc.gov" target="_blank" rel="noopener">wonder.cdc.gov</a></td>
+          <td class="hl">US public health data: mortality, natality, cancer, vaccinations</td>
+        </tr>
+        <tr>
+          <td class="num">4</td>
+          <td class="src">DHS Program</td>
+          <td class="url"><a href="https://dhsprogram.com" target="_blank" rel="noopener">dhsprogram.com</a></td>
+          <td class="hl">Demographic and Health Surveys microdata for 90+ countries</td>
+        </tr>
+        <tr>
+          <td class="num">5</td>
+          <td class="src">PhysioNet</td>
+          <td class="url"><a href="https://physionet.org" target="_blank" rel="noopener">physionet.org</a></td>
+          <td class="hl">Physiological signals and clinical databases (MIMIC, ECG)</td>
+        </tr>
+        <tr>
+          <td class="num">6</td>
+          <td class="src">ClinicalTrials.gov</td>
+          <td class="url"><a href="https://clinicaltrials.gov" target="_blank" rel="noopener">clinicaltrials.gov</a></td>
+          <td class="hl">Registrations and results of clinical studies worldwide</td>
+        </tr>
+        <tr>
+          <td class="num">7</td>
+          <td class="src">Global Health Data (Our World in Data)</td>
+          <td class="url"><a href="https://ourworldindata.org/health-meta" target="_blank" rel="noopener">ourworldindata.org/health-meta</a></td>
+          <td class="hl">Cleaned, downloadable global health indicator series</td>
+        </tr>
+        <tr>
+          <td class="num">8</td>
+          <td class="src">SEER Cancer Data</td>
+          <td class="url"><a href="https://seer.cancer.gov" target="_blank" rel="noopener">seer.cancer.gov</a></td>
+          <td class="hl">US cancer incidence and survival statistics</td>
+        </tr>
+        <tr>
+          <td class="num">9</td>
+          <td class="src">UNICEF Data</td>
+          <td class="url"><a href="https://data.unicef.org" target="_blank" rel="noopener">data.unicef.org</a></td>
+          <td class="hl">Child health, nutrition, education and protection indicators</td>
+        </tr>
+        <tr>
+          <td class="num">10</td>
+          <td class="src">HMD (Human Mortality Database)</td>
+          <td class="url"><a href="https://www.mortality.org" target="_blank" rel="noopener">www.mortality.org</a></td>
+          <td class="hl">High-quality life tables for demographic and actuarial analysis</td>
+        </tr>
+        <tr>
+          <td class="num">11</td>
+          <td class="src">OpenSAFELY / UK Biobank (info)</td>
+          <td class="url"><a href="https://www.ukbiobank.ac.uk" target="_blank" rel="noopener">www.ukbiobank.ac.uk</a></td>
+          <td class="hl">Large-scale biomedical cohort data (application required)</td>
+        </tr>
+        <tr>
+          <td class="num">12</td>
+          <td class="src">ICMR / IHIP India</td>
+          <td class="url"><a href="https://ihip.mohfw.gov.in" target="_blank" rel="noopener">ihip.mohfw.gov.in</a></td>
+          <td class="hl">Integrated Health Information Platform — disease surveillance in India</td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section id="economics-finance" class="cat">
+      <h2 style="background:#1E3A8A">Economics &amp; Finance <span class="count">14 sources</span></h2>
+      <div class="tablewrap">
+      <table>
+        <thead><tr style="background:#1E3A8A"><th class="num">No.</th><th class="src">Source</th><th class="url">URL</th><th class="hl">Highlights</th></tr></thead>
+        <tbody>
+        <tr>
+          <td class="num">1</td>
+          <td class="src">World Bank Open Data</td>
+          <td class="url"><a href="https://data.worldbank.org" target="_blank" rel="noopener">data.worldbank.org</a></td>
+          <td class="hl">1,400+ development indicators for all economies; API and bulk download</td>
+        </tr>
+        <tr>
+          <td class="num">2</td>
+          <td class="src">IMF Data</td>
+          <td class="url"><a href="https://data.imf.org" target="_blank" rel="noopener">data.imf.org</a></td>
+          <td class="hl">WEO, IFS, balance of payments, government finance statistics</td>
+        </tr>
+        <tr>
+          <td class="num">3</td>
+          <td class="src">FRED (St. Louis Fed)</td>
+          <td class="url"><a href="https://fred.stlouisfed.org" target="_blank" rel="noopener">fred.stlouisfed.org</a></td>
+          <td class="hl">800,000+ US and international economic time series</td>
+        </tr>
+        <tr>
+          <td class="num">4</td>
+          <td class="src">OECD Data Explorer</td>
+          <td class="url"><a href="https://data-explorer.oecd.org" target="_blank" rel="noopener">data-explorer.oecd.org</a></td>
+          <td class="hl">Comparative statistics for OECD and partner countries</td>
+        </tr>
+        <tr>
+          <td class="num">5</td>
+          <td class="src">UN Comtrade</td>
+          <td class="url"><a href="https://comtradeplus.un.org" target="_blank" rel="noopener">comtradeplus.un.org</a></td>
+          <td class="hl">Detailed international trade flows by commodity and partner</td>
+        </tr>
+        <tr>
+          <td class="num">6</td>
+          <td class="src">Yahoo Finance / yfinance</td>
+          <td class="url"><a href="https://finance.yahoo.com" target="_blank" rel="noopener">finance.yahoo.com</a></td>
+          <td class="hl">Free equity, index, FX and crypto price histories; Python-friendly</td>
+        </tr>
+        <tr>
+          <td class="num">7</td>
+          <td class="src">NSE India</td>
+          <td class="url"><a href="https://www.nseindia.com" target="_blank" rel="noopener">www.nseindia.com</a></td>
+          <td class="hl">Indian equity, derivatives and bond market data</td>
+        </tr>
+        <tr>
+          <td class="num">8</td>
+          <td class="src">BSE India</td>
+          <td class="url"><a href="https://www.bseindia.com" target="_blank" rel="noopener">www.bseindia.com</a></td>
+          <td class="hl">Historical prices and corporate data for BSE-listed firms</td>
+        </tr>
+        <tr>
+          <td class="num">9</td>
+          <td class="src">Penn World Table</td>
+          <td class="url"><a href="https://www.rug.nl/ggdc/productivity/pwt/" target="_blank" rel="noopener">www.rug.nl/ggdc/productivity/pwt</a></td>
+          <td class="hl">Cross-country income, productivity and capital series</td>
+        </tr>
+        <tr>
+          <td class="num">10</td>
+          <td class="src">Maddison Project</td>
+          <td class="url"><a href="https://www.rug.nl/ggdc/historicaldevelopment/maddison/" target="_blank" rel="noopener">www.rug.nl/ggdc/historicaldevelopment/maddison</a></td>
+          <td class="hl">Historical GDP per capita estimates back to 1 CE</td>
+        </tr>
+        <tr>
+          <td class="num">11</td>
+          <td class="src">WID (World Inequality Database)</td>
+          <td class="url"><a href="https://wid.world" target="_blank" rel="noopener">wid.world</a></td>
+          <td class="hl">Income and wealth inequality series across countries</td>
+        </tr>
+        <tr>
+          <td class="num">12</td>
+          <td class="src">Quandl / Nasdaq Data Link</td>
+          <td class="url"><a href="https://data.nasdaq.com" target="_blank" rel="noopener">data.nasdaq.com</a></td>
+          <td class="hl">Financial and alternative datasets with unified API</td>
+        </tr>
+        <tr>
+          <td class="num">13</td>
+          <td class="src">BIS Statistics</td>
+          <td class="url"><a href="https://www.bis.org/statistics/" target="_blank" rel="noopener">www.bis.org/statistics</a></td>
+          <td class="hl">Global banking, credit, property price and derivatives data</td>
+        </tr>
+        <tr>
+          <td class="num">14</td>
+          <td class="src">CoinGecko</td>
+          <td class="url"><a href="https://www.coingecko.com" target="_blank" rel="noopener">www.coingecko.com</a></td>
+          <td class="hl">Cryptocurrency market data with free API</td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section id="social-sciences-demographics" class="cat">
+      <h2 style="background:#6B21A8">Social Sciences &amp; Demographics <span class="count">11 sources</span></h2>
+      <div class="tablewrap">
+      <table>
+        <thead><tr style="background:#6B21A8"><th class="num">No.</th><th class="src">Source</th><th class="url">URL</th><th class="hl">Highlights</th></tr></thead>
+        <tbody>
+        <tr>
+          <td class="num">1</td>
+          <td class="src">ICPSR</td>
+          <td class="url"><a href="https://www.icpsr.umich.edu" target="_blank" rel="noopener">www.icpsr.umich.edu</a></td>
+          <td class="hl">Largest social science data archive; 250,000+ studies</td>
+        </tr>
+        <tr>
+          <td class="num">2</td>
+          <td class="src">IPUMS</td>
+          <td class="url"><a href="https://www.ipums.org" target="_blank" rel="noopener">www.ipums.org</a></td>
+          <td class="hl">Harmonised census and survey microdata (USA and international)</td>
+        </tr>
+        <tr>
+          <td class="num">3</td>
+          <td class="src">World Values Survey</td>
+          <td class="url"><a href="https://www.worldvaluessurvey.org" target="_blank" rel="noopener">www.worldvaluessurvey.org</a></td>
+          <td class="hl">Values, beliefs and attitudes across 100+ societies since 1981</td>
+        </tr>
+        <tr>
+          <td class="num">4</td>
+          <td class="src">General Social Survey (GSS)</td>
+          <td class="url"><a href="https://gss.norc.org" target="_blank" rel="noopener">gss.norc.org</a></td>
+          <td class="hl">US social attitudes trends since 1972</td>
+        </tr>
+        <tr>
+          <td class="num">5</td>
+          <td class="src">Pew Research Center Datasets</td>
+          <td class="url"><a href="https://www.pewresearch.org/datasets/" target="_blank" rel="noopener">www.pewresearch.org/datasets</a></td>
+          <td class="hl">Survey microdata on religion, politics, technology, media</td>
+        </tr>
+        <tr>
+          <td class="num">6</td>
+          <td class="src">UN Data</td>
+          <td class="url"><a href="https://data.un.org" target="_blank" rel="noopener">data.un.org</a></td>
+          <td class="hl">Gateway to UN statistical databases across all domains</td>
+        </tr>
+        <tr>
+          <td class="num">7</td>
+          <td class="src">Eurobarometer</td>
+          <td class="url"><a href="https://www.gesis.org/en/eurobarometer-data-service" target="_blank" rel="noopener">www.gesis.org/en/eurobarometer-data-service</a></td>
+          <td class="hl">EU public opinion surveys since 1974</td>
+        </tr>
+        <tr>
+          <td class="num">8</td>
+          <td class="src">UNHCR Refugee Data Finder</td>
+          <td class="url"><a href="https://www.unhcr.org/refugee-statistics/" target="_blank" rel="noopener">www.unhcr.org/refugee-statistics</a></td>
+          <td class="hl">Refugee, asylum and displacement statistics</td>
+        </tr>
+        <tr>
+          <td class="num">9</td>
+          <td class="src">ILOSTAT</td>
+          <td class="url"><a href="https://ilostat.ilo.org" target="_blank" rel="noopener">ilostat.ilo.org</a></td>
+          <td class="hl">Labour force, wages, employment indicators globally</td>
+        </tr>
+        <tr>
+          <td class="num">10</td>
+          <td class="src">Gapminder</td>
+          <td class="url"><a href="https://www.gapminder.org/data/" target="_blank" rel="noopener">www.gapminder.org/data</a></td>
+          <td class="hl">Long-run country indicators, ideal for visualisation teaching</td>
+        </tr>
+        <tr>
+          <td class="num">11</td>
+          <td class="src">European Social Survey</td>
+          <td class="url"><a href="https://www.europeansocialsurvey.org" target="_blank" rel="noopener">www.europeansocialsurvey.org</a></td>
+          <td class="hl">Rigorous cross-national attitudes survey, free microdata</td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section id="education" class="cat">
+      <h2 style="background:#0E7490">Education <span class="count">8 sources</span></h2>
+      <div class="tablewrap">
+      <table>
+        <thead><tr style="background:#0E7490"><th class="num">No.</th><th class="src">Source</th><th class="url">URL</th><th class="hl">Highlights</th></tr></thead>
+        <tbody>
+        <tr>
+          <td class="num">1</td>
+          <td class="src">UNESCO Institute for Statistics</td>
+          <td class="url"><a href="https://uis.unesco.org" target="_blank" rel="noopener">uis.unesco.org</a></td>
+          <td class="hl">Global education, science and culture indicators</td>
+        </tr>
+        <tr>
+          <td class="num">2</td>
+          <td class="src">NIRF</td>
+          <td class="url"><a href="https://www.nirfindia.org" target="_blank" rel="noopener">www.nirfindia.org</a></td>
+          <td class="hl">Indian institutional rankings with parameter-wise scores since 2016</td>
+        </tr>
+        <tr>
+          <td class="num">3</td>
+          <td class="src">AISHE Portal</td>
+          <td class="url"><a href="https://aishe.gov.in" target="_blank" rel="noopener">aishe.gov.in</a></td>
+          <td class="hl">Higher education enrolment and institution statistics for India</td>
+        </tr>
+        <tr>
+          <td class="num">4</td>
+          <td class="src">NCES (US)</td>
+          <td class="url"><a href="https://nces.ed.gov" target="_blank" rel="noopener">nces.ed.gov</a></td>
+          <td class="hl">US education statistics: IPEDS, NAEP, longitudinal studies</td>
+        </tr>
+        <tr>
+          <td class="num">5</td>
+          <td class="src">PISA (OECD)</td>
+          <td class="url"><a href="https://www.oecd.org/pisa/data/" target="_blank" rel="noopener">www.oecd.org/pisa/data</a></td>
+          <td class="hl">International student assessment microdata</td>
+        </tr>
+        <tr>
+          <td class="num">6</td>
+          <td class="src">TIMSS &amp; PIRLS</td>
+          <td class="url"><a href="https://timssandpirls.bc.edu" target="_blank" rel="noopener">timssandpirls.bc.edu</a></td>
+          <td class="hl">International maths, science and reading achievement data</td>
+        </tr>
+        <tr>
+          <td class="num">7</td>
+          <td class="src">World Bank EdStats</td>
+          <td class="url"><a href="https://databank.worldbank.org/source/education-statistics" target="_blank" rel="noopener">databank.worldbank.org/source/education-statistics</a></td>
+          <td class="hl">Education indicators integrated with development data</td>
+        </tr>
+        <tr>
+          <td class="num">8</td>
+          <td class="src">UDISE+</td>
+          <td class="url"><a href="https://udiseplus.gov.in" target="_blank" rel="noopener">udiseplus.gov.in</a></td>
+          <td class="hl">Indian school education data — enrolment, infrastructure, teachers</td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section id="environment-climate" class="cat">
+      <h2 style="background:#15803D">Environment &amp; Climate <span class="count">11 sources</span></h2>
+      <div class="tablewrap">
+      <table>
+        <thead><tr style="background:#15803D"><th class="num">No.</th><th class="src">Source</th><th class="url">URL</th><th class="hl">Highlights</th></tr></thead>
+        <tbody>
+        <tr>
+          <td class="num">1</td>
+          <td class="src">NOAA NCEI</td>
+          <td class="url"><a href="https://www.ncei.noaa.gov" target="_blank" rel="noopener">www.ncei.noaa.gov</a></td>
+          <td class="hl">World's largest climate data archive; station and gridded data</td>
+        </tr>
+        <tr>
+          <td class="num">2</td>
+          <td class="src">Open-Meteo</td>
+          <td class="url"><a href="https://open-meteo.com" target="_blank" rel="noopener">open-meteo.com</a></td>
+          <td class="hl">Free weather API — historical, forecast and climate variables</td>
+        </tr>
+        <tr>
+          <td class="num">3</td>
+          <td class="src">NASA Earthdata</td>
+          <td class="url"><a href="https://earthdata.nasa.gov" target="_blank" rel="noopener">earthdata.nasa.gov</a></td>
+          <td class="hl">Satellite remote sensing data across Earth science disciplines</td>
+        </tr>
+        <tr>
+          <td class="num">4</td>
+          <td class="src">Copernicus Climate Data Store</td>
+          <td class="url"><a href="https://cds.climate.copernicus.eu" target="_blank" rel="noopener">cds.climate.copernicus.eu</a></td>
+          <td class="hl">ERA5 reanalysis and European climate projections</td>
+        </tr>
+        <tr>
+          <td class="num">5</td>
+          <td class="src">Berkeley Earth</td>
+          <td class="url"><a href="https://berkeleyearth.org/data/" target="_blank" rel="noopener">berkeleyearth.org/data</a></td>
+          <td class="hl">Global temperature records, station-level and gridded</td>
+        </tr>
+        <tr>
+          <td class="num">6</td>
+          <td class="src">Global Carbon Atlas</td>
+          <td class="url"><a href="https://globalcarbonatlas.org" target="_blank" rel="noopener">globalcarbonatlas.org</a></td>
+          <td class="hl">CO2 emissions by country, sector and fuel</td>
+        </tr>
+        <tr>
+          <td class="num">7</td>
+          <td class="src">EM-DAT</td>
+          <td class="url"><a href="https://www.emdat.be" target="_blank" rel="noopener">www.emdat.be</a></td>
+          <td class="hl">International disaster database since 1900</td>
+        </tr>
+        <tr>
+          <td class="num">8</td>
+          <td class="src">World Air Quality Index</td>
+          <td class="url"><a href="https://aqicn.org" target="_blank" rel="noopener">aqicn.org</a></td>
+          <td class="hl">Real-time and historical air pollution data worldwide</td>
+        </tr>
+        <tr>
+          <td class="num">9</td>
+          <td class="src">CPCB (India)</td>
+          <td class="url"><a href="https://cpcb.nic.in" target="_blank" rel="noopener">cpcb.nic.in</a></td>
+          <td class="hl">Indian air and water quality monitoring data</td>
+        </tr>
+        <tr>
+          <td class="num">10</td>
+          <td class="src">Water Point Data Exchange</td>
+          <td class="url"><a href="https://www.waterpointdata.org" target="_blank" rel="noopener">www.waterpointdata.org</a></td>
+          <td class="hl">Water access point data for developing countries</td>
+        </tr>
+        <tr>
+          <td class="num">11</td>
+          <td class="src">GBIF</td>
+          <td class="url"><a href="https://www.gbif.org" target="_blank" rel="noopener">www.gbif.org</a></td>
+          <td class="hl">Biodiversity occurrence records — 2+ billion species observations</td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section id="agriculture-food" class="cat">
+      <h2 style="background:#854D0E">Agriculture &amp; Food <span class="count">7 sources</span></h2>
+      <div class="tablewrap">
+      <table>
+        <thead><tr style="background:#854D0E"><th class="num">No.</th><th class="src">Source</th><th class="url">URL</th><th class="hl">Highlights</th></tr></thead>
+        <tbody>
+        <tr>
+          <td class="num">1</td>
+          <td class="src">FAOSTAT</td>
+          <td class="url"><a href="https://www.fao.org/faostat/" target="_blank" rel="noopener">www.fao.org/faostat</a></td>
+          <td class="hl">Global food and agriculture statistics for 245 territories</td>
+        </tr>
+        <tr>
+          <td class="num">2</td>
+          <td class="src">Agmarknet</td>
+          <td class="url"><a href="https://agmarknet.gov.in" target="_blank" rel="noopener">agmarknet.gov.in</a></td>
+          <td class="hl">Daily mandi prices and arrivals for Indian agricultural commodities</td>
+        </tr>
+        <tr>
+          <td class="num">3</td>
+          <td class="src">USDA NASS</td>
+          <td class="url"><a href="https://www.nass.usda.gov" target="_blank" rel="noopener">www.nass.usda.gov</a></td>
+          <td class="hl">US crop, livestock and farm economics data</td>
+        </tr>
+        <tr>
+          <td class="num">4</td>
+          <td class="src">ICRISAT District Database</td>
+          <td class="url"><a href="http://data.icrisat.org" target="_blank" rel="noopener">data.icrisat.org</a></td>
+          <td class="hl">District-level Indian agriculture data (area, yield, irrigation)</td>
+        </tr>
+        <tr>
+          <td class="num">5</td>
+          <td class="src">Our World in Data — Food</td>
+          <td class="url"><a href="https://ourworldindata.org/food-supply" target="_blank" rel="noopener">ourworldindata.org/food-supply</a></td>
+          <td class="hl">Food supply, land use and diet composition series</td>
+        </tr>
+        <tr>
+          <td class="num">6</td>
+          <td class="src">Global Yield Gap Atlas</td>
+          <td class="url"><a href="https://www.yieldgap.org" target="_blank" rel="noopener">www.yieldgap.org</a></td>
+          <td class="hl">Crop yield potential and gaps by country and climate zone</td>
+        </tr>
+        <tr>
+          <td class="num">7</td>
+          <td class="src">Open Food Facts</td>
+          <td class="url"><a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">world.openfoodfacts.org</a></td>
+          <td class="hl">Crowd-sourced database of food products and nutrition labels</td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section id="geography-gis" class="cat">
+      <h2 style="background:#3F6212">Geography &amp; GIS <span class="count">9 sources</span></h2>
+      <div class="tablewrap">
+      <table>
+        <thead><tr style="background:#3F6212"><th class="num">No.</th><th class="src">Source</th><th class="url">URL</th><th class="hl">Highlights</th></tr></thead>
+        <tbody>
+        <tr>
+          <td class="num">1</td>
+          <td class="src">OpenStreetMap</td>
+          <td class="url"><a href="https://www.openstreetmap.org" target="_blank" rel="noopener">www.openstreetmap.org</a></td>
+          <td class="hl">Free, editable world map; extracts via Geofabrik</td>
+        </tr>
+        <tr>
+          <td class="num">2</td>
+          <td class="src">Natural Earth</td>
+          <td class="url"><a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">www.naturalearthdata.com</a></td>
+          <td class="hl">Public-domain vector and raster map layers at multiple scales</td>
+        </tr>
+        <tr>
+          <td class="num">3</td>
+          <td class="src">GADM</td>
+          <td class="url"><a href="https://gadm.org" target="_blank" rel="noopener">gadm.org</a></td>
+          <td class="hl">Administrative boundary shapefiles for every country</td>
+        </tr>
+        <tr>
+          <td class="num">4</td>
+          <td class="src">Bhuvan (ISRO)</td>
+          <td class="url"><a href="https://bhuvan.nrsc.gov.in" target="_blank" rel="noopener">bhuvan.nrsc.gov.in</a></td>
+          <td class="hl">Indian satellite imagery and thematic geospatial layers</td>
+        </tr>
+        <tr>
+          <td class="num">5</td>
+          <td class="src">USGS EarthExplorer</td>
+          <td class="url"><a href="https://earthexplorer.usgs.gov" target="_blank" rel="noopener">earthexplorer.usgs.gov</a></td>
+          <td class="hl">Landsat and other satellite imagery archives</td>
+        </tr>
+        <tr>
+          <td class="num">6</td>
+          <td class="src">WorldPop</td>
+          <td class="url"><a href="https://www.worldpop.org" target="_blank" rel="noopener">www.worldpop.org</a></td>
+          <td class="hl">High-resolution gridded population estimates</td>
+        </tr>
+        <tr>
+          <td class="num">7</td>
+          <td class="src">SEDAC (NASA)</td>
+          <td class="url"><a href="https://sedac.ciesin.columbia.edu" target="_blank" rel="noopener">sedac.ciesin.columbia.edu</a></td>
+          <td class="hl">Socio-economic data integrated with environmental layers</td>
+        </tr>
+        <tr>
+          <td class="num">8</td>
+          <td class="src">Geofabrik Downloads</td>
+          <td class="url"><a href="https://download.geofabrik.de" target="_blank" rel="noopener">download.geofabrik.de</a></td>
+          <td class="hl">Ready-made OSM extracts by country and region</td>
+        </tr>
+        <tr>
+          <td class="num">9</td>
+          <td class="src">DIVA-GIS</td>
+          <td class="url"><a href="https://www.diva-gis.org/gdata" target="_blank" rel="noopener">www.diva-gis.org/gdata</a></td>
+          <td class="hl">Free country-level GIS data: boundaries, roads, elevation, climate</td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section id="sports" class="cat">
+      <h2 style="background:#9A3412">Sports <span class="count">8 sources</span></h2>
+      <div class="tablewrap">
+      <table>
+        <thead><tr style="background:#9A3412"><th class="num">No.</th><th class="src">Source</th><th class="url">URL</th><th class="hl">Highlights</th></tr></thead>
+        <tbody>
+        <tr>
+          <td class="num">1</td>
+          <td class="src">Cricsheet</td>
+          <td class="url"><a href="https://cricsheet.org" target="_blank" rel="noopener">cricsheet.org</a></td>
+          <td class="hl">Ball-by-ball data for international and IPL cricket in YAML/JSON/CSV</td>
+        </tr>
+        <tr>
+          <td class="num">2</td>
+          <td class="src">ESPNcricinfo Statsguru</td>
+          <td class="url"><a href="https://stats.espncricinfo.com" target="_blank" rel="noopener">stats.espncricinfo.com</a></td>
+          <td class="hl">Queryable cricket statistics database</td>
+        </tr>
+        <tr>
+          <td class="num">3</td>
+          <td class="src">FiveThirtyEight Sports Data</td>
+          <td class="url"><a href="https://data.fivethirtyeight.com" target="_blank" rel="noopener">data.fivethirtyeight.com</a></td>
+          <td class="hl">Datasets behind sports analytics journalism</td>
+        </tr>
+        <tr>
+          <td class="num">4</td>
+          <td class="src">Football-Data.co.uk</td>
+          <td class="url"><a href="https://www.football-data.co.uk" target="_blank" rel="noopener">www.football-data.co.uk</a></td>
+          <td class="hl">Historical football results and betting odds for European leagues</td>
+        </tr>
+        <tr>
+          <td class="num">5</td>
+          <td class="src">StatsBomb Open Data</td>
+          <td class="url"><a href="https://github.com/statsbomb/open-data" target="_blank" rel="noopener">github.com/statsbomb/open-data</a></td>
+          <td class="hl">Free event-level football data including World Cups</td>
+        </tr>
+        <tr>
+          <td class="num">6</td>
+          <td class="src">Basketball Reference</td>
+          <td class="url"><a href="https://www.basketball-reference.com" target="_blank" rel="noopener">www.basketball-reference.com</a></td>
+          <td class="hl">Comprehensive NBA statistics (also baseball/football sister sites)</td>
+        </tr>
+        <tr>
+          <td class="num">7</td>
+          <td class="src">Olympedia</td>
+          <td class="url"><a href="https://www.olympedia.org" target="_blank" rel="noopener">www.olympedia.org</a></td>
+          <td class="hl">Historical Olympic Games results and athlete data</td>
+        </tr>
+        <tr>
+          <td class="num">8</td>
+          <td class="src">Kaggle Sports Collections</td>
+          <td class="url"><a href="https://www.kaggle.com/datasets?search=sports" target="_blank" rel="noopener">www.kaggle.com/datasets?search=sports</a></td>
+          <td class="hl">Curated sports datasets: IPL, FIFA, ATP tennis, F1 and more</td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section id="nlp-text-literary-corpora" class="cat">
+      <h2 style="background:#5B21B6">NLP, Text &amp; Literary Corpora <span class="count">12 sources</span></h2>
+      <div class="tablewrap">
+      <table>
+        <thead><tr style="background:#5B21B6"><th class="num">No.</th><th class="src">Source</th><th class="url">URL</th><th class="hl">Highlights</th></tr></thead>
+        <tbody>
+        <tr>
+          <td class="num">1</td>
+          <td class="src">Project Gutenberg</td>
+          <td class="url"><a href="https://www.gutenberg.org" target="_blank" rel="noopener">www.gutenberg.org</a></td>
+          <td class="hl">70,000+ public-domain books, ideal for literary corpus analysis</td>
+        </tr>
+        <tr>
+          <td class="num">2</td>
+          <td class="src">Folger Shakespeare</td>
+          <td class="url"><a href="https://www.folger.edu/explore/shakespeares-works/download/" target="_blank" rel="noopener">www.folger.edu/explore/shakespeares-works/download</a></td>
+          <td class="hl">Authoritative XML/TXT texts of all Shakespeare works</td>
+        </tr>
+        <tr>
+          <td class="num">3</td>
+          <td class="src">Internet Shakespeare Editions</td>
+          <td class="url"><a href="https://internetshakespeare.uvic.ca" target="_blank" rel="noopener">internetshakespeare.uvic.ca</a></td>
+          <td class="hl">Old-spelling transcriptions of quartos and folios (Q1, Q2, F1)</td>
+        </tr>
+        <tr>
+          <td class="num">4</td>
+          <td class="src">Hugging Face Datasets</td>
+          <td class="url"><a href="https://huggingface.co/datasets" target="_blank" rel="noopener">huggingface.co/datasets</a></td>
+          <td class="hl">Hundreds of thousands of NLP datasets with one-line loading</td>
+        </tr>
+        <tr>
+          <td class="num">5</td>
+          <td class="src">English-Corpora.org (COCA, BNC)</td>
+          <td class="url"><a href="https://www.english-corpora.org" target="_blank" rel="noopener">www.english-corpora.org</a></td>
+          <td class="hl">Large searchable corpora of contemporary and historical English</td>
+        </tr>
+        <tr>
+          <td class="num">6</td>
+          <td class="src">Bible SuperSearch / open bibles</td>
+          <td class="url"><a href="https://www.biblesupersearch.com" target="_blank" rel="noopener">www.biblesupersearch.com</a></td>
+          <td class="hl">Public-domain Bible versions in database-ready formats</td>
+        </tr>
+        <tr>
+          <td class="num">7</td>
+          <td class="src">STEP Bible Data</td>
+          <td class="url"><a href="https://github.com/STEPBible/STEPBible-Data" target="_blank" rel="noopener">github.com/STEPBible/STEPBible-Data</a></td>
+          <td class="hl">Tagged Bible texts with lemmas and morphology (Tyndale House)</td>
+        </tr>
+        <tr>
+          <td class="num">8</td>
+          <td class="src">Oxford Text Archive</td>
+          <td class="url"><a href="https://ota.bodleian.ox.ac.uk" target="_blank" rel="noopener">ota.bodleian.ox.ac.uk</a></td>
+          <td class="hl">Scholarly literary and linguistic texts</td>
+        </tr>
+        <tr>
+          <td class="num">9</td>
+          <td class="src">Early English Books Online (EEBO-TCP)</td>
+          <td class="url"><a href="https://textcreationpartnership.org" target="_blank" rel="noopener">textcreationpartnership.org</a></td>
+          <td class="hl">Transcribed early modern English texts, including Marlowe</td>
+        </tr>
+        <tr>
+          <td class="num">10</td>
+          <td class="src">Common Crawl</td>
+          <td class="url"><a href="https://commoncrawl.org" target="_blank" rel="noopener">commoncrawl.org</a></td>
+          <td class="hl">Petabyte-scale web crawl data for large-scale NLP</td>
+        </tr>
+        <tr>
+          <td class="num">11</td>
+          <td class="src">nltk Corpora</td>
+          <td class="url"><a href="https://www.nltk.org/nltk_data/" target="_blank" rel="noopener">www.nltk.org/nltk_data</a></td>
+          <td class="hl">Classic teaching corpora bundled with Python's NLTK</td>
+        </tr>
+        <tr>
+          <td class="num">12</td>
+          <td class="src">Sentiment Lexicons (NRC, VADER, AFINN)</td>
+          <td class="url"><a href="https://saifmohammad.com/WebPages/NRC-Emotion-Lexicon.htm" target="_blank" rel="noopener">saifmohammad.com/WebPages/NRC-Emotion-Lexicon.htm</a></td>
+          <td class="hl">Standard lexicons used in sentiment analysis pipelines</td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section id="machine-learning-ai-benchmarks" class="cat">
+      <h2 style="background:#0F766E">Machine Learning &amp; AI Benchmarks <span class="count">10 sources</span></h2>
+      <div class="tablewrap">
+      <table>
+        <thead><tr style="background:#0F766E"><th class="num">No.</th><th class="src">Source</th><th class="url">URL</th><th class="hl">Highlights</th></tr></thead>
+        <tbody>
+        <tr>
+          <td class="num">1</td>
+          <td class="src">OpenML</td>
+          <td class="url"><a href="https://www.openml.org" target="_blank" rel="noopener">www.openml.org</a></td>
+          <td class="hl">Thousands of ML datasets with standardised tasks and results</td>
+        </tr>
+        <tr>
+          <td class="num">2</td>
+          <td class="src">Papers with Code Datasets</td>
+          <td class="url"><a href="https://paperswithcode.com/datasets" target="_blank" rel="noopener">paperswithcode.com/datasets</a></td>
+          <td class="hl">Datasets linked to state-of-the-art results and code</td>
+        </tr>
+        <tr>
+          <td class="num">3</td>
+          <td class="src">TensorFlow Datasets</td>
+          <td class="url"><a href="https://www.tensorflow.org/datasets" target="_blank" rel="noopener">www.tensorflow.org/datasets</a></td>
+          <td class="hl">Ready-to-use datasets with tf.data pipelines</td>
+        </tr>
+        <tr>
+          <td class="num">4</td>
+          <td class="src">Torchvision / PyTorch Datasets</td>
+          <td class="url"><a href="https://pytorch.org/vision/stable/datasets.html" target="_blank" rel="noopener">pytorch.org/vision/stable/datasets.html</a></td>
+          <td class="hl">Vision benchmarks loadable in one line</td>
+        </tr>
+        <tr>
+          <td class="num">5</td>
+          <td class="src">ImageNet</td>
+          <td class="url"><a href="https://www.image-net.org" target="_blank" rel="noopener">www.image-net.org</a></td>
+          <td class="hl">The landmark large-scale image classification benchmark</td>
+        </tr>
+        <tr>
+          <td class="num">6</td>
+          <td class="src">MNIST / Fashion-MNIST</td>
+          <td class="url"><a href="https://github.com/zalandoresearch/fashion-mnist" target="_blank" rel="noopener">github.com/zalandoresearch/fashion-mnist</a></td>
+          <td class="hl">Entry-level image classification benchmarks</td>
+        </tr>
+        <tr>
+          <td class="num">7</td>
+          <td class="src">COCO</td>
+          <td class="url"><a href="https://cocodataset.org" target="_blank" rel="noopener">cocodataset.org</a></td>
+          <td class="hl">Object detection, segmentation and captioning benchmark</td>
+        </tr>
+        <tr>
+          <td class="num">8</td>
+          <td class="src">LibriSpeech</td>
+          <td class="url"><a href="https://www.openslr.org/12" target="_blank" rel="noopener">www.openslr.org/12</a></td>
+          <td class="hl">1,000 hours of read English speech for ASR</td>
+        </tr>
+        <tr>
+          <td class="num">9</td>
+          <td class="src">GLUE / SuperGLUE</td>
+          <td class="url"><a href="https://gluebenchmark.com" target="_blank" rel="noopener">gluebenchmark.com</a></td>
+          <td class="hl">Standard NLP understanding benchmarks</td>
+        </tr>
+        <tr>
+          <td class="num">10</td>
+          <td class="src">Roboflow Universe</td>
+          <td class="url"><a href="https://universe.roboflow.com" target="_blank" rel="noopener">universe.roboflow.com</a></td>
+          <td class="hl">Community computer-vision datasets with annotations</td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section id="government-politics" class="cat">
+      <h2 style="background:#991B1B">Government &amp; Politics <span class="count">9 sources</span></h2>
+      <div class="tablewrap">
+      <table>
+        <thead><tr style="background:#991B1B"><th class="num">No.</th><th class="src">Source</th><th class="url">URL</th><th class="hl">Highlights</th></tr></thead>
+        <tbody>
+        <tr>
+          <td class="num">1</td>
+          <td class="src">Election Commission of India</td>
+          <td class="url"><a href="https://results.eci.gov.in" target="_blank" rel="noopener">results.eci.gov.in</a></td>
+          <td class="hl">Constituency-wise results for Lok Sabha and assembly elections</td>
+        </tr>
+        <tr>
+          <td class="num">2</td>
+          <td class="src">Lok Dhaba (Ashoka TCPD)</td>
+          <td class="url"><a href="https://lokdhaba.ashoka.edu.in" target="_blank" rel="noopener">lokdhaba.ashoka.edu.in</a></td>
+          <td class="hl">Cleaned Indian election data, 1962 onwards, candidate-level</td>
+        </tr>
+        <tr>
+          <td class="num">3</td>
+          <td class="src">V-Dem</td>
+          <td class="url"><a href="https://www.v-dem.net" target="_blank" rel="noopener">www.v-dem.net</a></td>
+          <td class="hl">Varieties of Democracy indices for all countries since 1789</td>
+        </tr>
+        <tr>
+          <td class="num">4</td>
+          <td class="src">Polity5</td>
+          <td class="url"><a href="https://www.systemicpeace.org/inscrdata.html" target="_blank" rel="noopener">www.systemicpeace.org/inscrdata.html</a></td>
+          <td class="hl">Regime type and authority characteristics time series</td>
+        </tr>
+        <tr>
+          <td class="num">5</td>
+          <td class="src">Manifesto Project</td>
+          <td class="url"><a href="https://manifesto-project.wzb.eu" target="_blank" rel="noopener">manifesto-project.wzb.eu</a></td>
+          <td class="hl">Coded party manifestos across countries and elections</td>
+        </tr>
+        <tr>
+          <td class="num">6</td>
+          <td class="src">Comparative Political Data Set</td>
+          <td class="url"><a href="https://cpds-data.org" target="_blank" rel="noopener">cpds-data.org</a></td>
+          <td class="hl">Institutional and political data for OECD democracies</td>
+        </tr>
+        <tr>
+          <td class="num">7</td>
+          <td class="src">PRS Legislative Research</td>
+          <td class="url"><a href="https://prsindia.org" target="_blank" rel="noopener">prsindia.org</a></td>
+          <td class="hl">Indian parliamentary data: bills, MP attendance, questions</td>
+        </tr>
+        <tr>
+          <td class="num">8</td>
+          <td class="src">World Bank Governance Indicators</td>
+          <td class="url"><a href="https://info.worldbank.org/governance/wgi/" target="_blank" rel="noopener">info.worldbank.org/governance/wgi</a></td>
+          <td class="hl">Voice, rule of law, corruption control indices</td>
+        </tr>
+        <tr>
+          <td class="num">9</td>
+          <td class="src">OpenSecrets</td>
+          <td class="url"><a href="https://www.opensecrets.org" target="_blank" rel="noopener">www.opensecrets.org</a></td>
+          <td class="hl">US campaign finance and lobbying data</td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section id="teaching-focused-resources" class="cat">
+      <h2 style="background:#A16207">Teaching-Focused Resources <span class="count">8 sources</span></h2>
+      <div class="tablewrap">
+      <table>
+        <thead><tr style="background:#A16207"><th class="num">No.</th><th class="src">Source</th><th class="url">URL</th><th class="hl">Highlights</th></tr></thead>
+        <tbody>
+        <tr>
+          <td class="num">1</td>
+          <td class="src">DASL (Data and Story Library)</td>
+          <td class="url"><a href="https://dasl.datadescription.com" target="_blank" rel="noopener">dasl.datadescription.com</a></td>
+          <td class="hl">Datasets paired with teaching stories for statistics courses</td>
+        </tr>
+        <tr>
+          <td class="num">2</td>
+          <td class="src">ISLR / statlearning.com</td>
+          <td class="url"><a href="https://www.statlearning.com" target="_blank" rel="noopener">www.statlearning.com</a></td>
+          <td class="hl">Datasets from Introduction to Statistical Learning</td>
+        </tr>
+        <tr>
+          <td class="num">3</td>
+          <td class="src">Rdatasets</td>
+          <td class="url"><a href="https://vincentarelbundock.github.io/Rdatasets/" target="_blank" rel="noopener">vincentarelbundock.github.io/Rdatasets</a></td>
+          <td class="hl">2,000+ datasets from R packages, downloadable as CSV</td>
+        </tr>
+        <tr>
+          <td class="num">4</td>
+          <td class="src">JSE Data Archive</td>
+          <td class="url"><a href="https://jse.amstat.org/jse_data_archive.htm" target="_blank" rel="noopener">jse.amstat.org/jse_data_archive.htm</a></td>
+          <td class="hl">Journal of Statistics Education teaching datasets</td>
+        </tr>
+        <tr>
+          <td class="num">5</td>
+          <td class="src">OpenIntro Data</td>
+          <td class="url"><a href="https://www.openintro.org/data/" target="_blank" rel="noopener">www.openintro.org/data</a></td>
+          <td class="hl">Datasets from OpenIntro statistics textbooks</td>
+        </tr>
+        <tr>
+          <td class="num">6</td>
+          <td class="src">Tidy Tuesday</td>
+          <td class="url"><a href="https://github.com/rfordatascience/tidytuesday" target="_blank" rel="noopener">github.com/rfordatascience/tidytuesday</a></td>
+          <td class="hl">Weekly datasets for R practice with community examples</td>
+        </tr>
+        <tr>
+          <td class="num">7</td>
+          <td class="src">CMU StatLib</td>
+          <td class="url"><a href="http://lib.stat.cmu.edu/datasets/" target="_blank" rel="noopener">lib.stat.cmu.edu/datasets</a></td>
+          <td class="hl">Classic statistical datasets archive</td>
+        </tr>
+        <tr>
+          <td class="num">8</td>
+          <td class="src">Seaborn / sklearn Built-ins</td>
+          <td class="url"><a href="https://scikit-learn.org/stable/datasets.html" target="_blank" rel="noopener">scikit-learn.org/stable/datasets.html</a></td>
+          <td class="hl">Toy datasets bundled with Python libraries for instant demos</td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section id="specialised-niche-domains" class="cat">
+      <h2 style="background:#334155">Specialised / Niche Domains <span class="count">11 sources</span></h2>
+      <div class="tablewrap">
+      <table>
+        <thead><tr style="background:#334155"><th class="num">No.</th><th class="src">Source</th><th class="url">URL</th><th class="hl">Highlights</th></tr></thead>
+        <tbody>
+        <tr>
+          <td class="num">1</td>
+          <td class="src">IMDb Datasets</td>
+          <td class="url"><a href="https://developer.imdb.com/non-commercial-datasets/" target="_blank" rel="noopener">developer.imdb.com/non-commercial-datasets</a></td>
+          <td class="hl">Films, ratings, cast and crew in TSV format</td>
+        </tr>
+        <tr>
+          <td class="num">2</td>
+          <td class="src">MovieLens</td>
+          <td class="url"><a href="https://grouplens.org/datasets/movielens/" target="_blank" rel="noopener">grouplens.org/datasets/movielens</a></td>
+          <td class="hl">Movie ratings data — the standard recommender-systems benchmark</td>
+        </tr>
+        <tr>
+          <td class="num">3</td>
+          <td class="src">Spotify / Million Song Dataset</td>
+          <td class="url"><a href="http://millionsongdataset.com" target="_blank" rel="noopener">millionsongdataset.com</a></td>
+          <td class="hl">Audio features and metadata for music analytics</td>
+        </tr>
+        <tr>
+          <td class="num">4</td>
+          <td class="src">GDELT</td>
+          <td class="url"><a href="https://www.gdeltproject.org" target="_blank" rel="noopener">www.gdeltproject.org</a></td>
+          <td class="hl">Global news events database, updated every 15 minutes</td>
+        </tr>
+        <tr>
+          <td class="num">5</td>
+          <td class="src">Stanford Large Network Dataset (SNAP)</td>
+          <td class="url"><a href="https://snap.stanford.edu/data/" target="_blank" rel="noopener">snap.stanford.edu/data</a></td>
+          <td class="hl">Social, citation and web network graphs</td>
+        </tr>
+        <tr>
+          <td class="num">6</td>
+          <td class="src">Yelp Open Dataset</td>
+          <td class="url"><a href="https://www.yelp.com/dataset" target="_blank" rel="noopener">www.yelp.com/dataset</a></td>
+          <td class="hl">Business reviews and photos for NLP and recommendation research</td>
+        </tr>
+        <tr>
+          <td class="num">7</td>
+          <td class="src">NYC TLC Trip Data</td>
+          <td class="url"><a href="https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page" target="_blank" rel="noopener">www.nyc.gov/site/tlc/about/tlc-trip-record-data.page</a></td>
+          <td class="hl">Hundreds of millions of taxi trips — big data teaching staple</td>
+        </tr>
+        <tr>
+          <td class="num">8</td>
+          <td class="src">Airline On-Time Performance (BTS)</td>
+          <td class="url"><a href="https://www.transtats.bts.gov" target="_blank" rel="noopener">www.transtats.bts.gov</a></td>
+          <td class="hl">US flight delay data since 1987</td>
+        </tr>
+        <tr>
+          <td class="num">9</td>
+          <td class="src">Zillow Research Data</td>
+          <td class="url"><a href="https://www.zillow.com/research/data/" target="_blank" rel="noopener">www.zillow.com/research/data</a></td>
+          <td class="hl">US housing prices and rental indices</td>
+        </tr>
+        <tr>
+          <td class="num">10</td>
+          <td class="src">Numbeo (Cost of Living, Property)</td>
+          <td class="url"><a href="https://www.numbeo.com" target="_blank" rel="noopener">www.numbeo.com</a></td>
+          <td class="hl">Crowd-sourced cost of living, property and quality-of-life indices</td>
+        </tr>
+        <tr>
+          <td class="num">11</td>
+          <td class="src">CERN Open Data</td>
+          <td class="url"><a href="https://opendata.cern.ch" target="_blank" rel="noopener">opendata.cern.ch</a></td>
+          <td class="hl">Particle physics collision data from the LHC</td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Prepared for the <b>Data4U</b> initiative of the Centre for Statistical Analysis (CSA), Rajagiri College of Social Sciences.<br>
+    URLs verified July 2026 — portals occasionally reorganise; use the site homepage if a deep link fails.<br>
+    Contact: <a href="mailto:tmjacob@rajagiri.edu">tmjacob@rajagiri.edu</a>
+  </footer>
+</body>
+</html>
